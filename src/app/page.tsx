@@ -30,7 +30,7 @@ const skillHighlights = [
 
 export default function HomePage() {
   return (
-    <main className="bg-slate-900 mt-4 text-slate-100 min-h-screen">
+    <main className="bg-purple-50 mt-4 text-slate-900 min-h-screen">
       <Hero />
       <FeaturedEducation />
       <FeaturedCertifications />

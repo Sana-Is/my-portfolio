@@ -16,22 +16,22 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="fixed top-0 left-0 w-full bg-slate-950/80 backdrop-blur-md z-50 border-b border-slate-800">
+    <header className="fixed top-0 left-0 w-full bg-white/80 backdrop-blur-md z-50 border-b border-slate-200">
       <nav className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 text-xl font-bold text-brand-light">
+        <Link href="/" className="flex items-center gap-2 text-xl font-bold text-brand-hover">
           <Code className="w-6 h-6" /> Portfolio.
         </Link>
 
         {/* Desktop Navigation Links */}
-        <div className="hidden md:flex items-center gap-8 text-slate-300 font-medium">
+        <div className="hidden md:flex items-center gap-8 text-slate-700 font-medium">
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
                 key={link.name}
                 href={link.href}
-                className={`transition hover:text-brand-light ${
-                  isActive ? 'text-brand-light font-semibold' : ''
+                className={`transition hover:text-brand-hover ${
+                  isActive ? 'text-brand-hover font-semibold' : ''
                 }`}
               >
                 {link.name}
@@ -49,7 +49,7 @@ export default function Navbar() {
         {/* Mobile Menu Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-slate-300"
+          className="md:hidden text-slate-700"
           aria-label="Toggle navigation menu"
         >
           {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -58,13 +58,13 @@ export default function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {isOpen && (
-        <div className="md:hidden bg-slate-900 border-b border-slate-800 px-6 py-4 flex flex-col gap-4">
+        <div className="md:hidden bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-col gap-4">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className="text-slate-300 hover:text-brand-light transition"
+              className="text-slate-700 hover:text-brand-hover transition"
             >
               {link.name}
             </Link>
@@ -72,7 +72,7 @@ export default function Navbar() {
           <Link
             href="/contact"
             onClick={() => setIsOpen(false)}
-            className="text-brand-light font-semibold"
+            className="text-brand-hover font-semibold"
           >
             Contact
           </Link>
